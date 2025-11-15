@@ -36,61 +36,21 @@
               <h4 style="font-size: 20px;">Ən çox satilan mehsullar</h4>
             </div>
             <div class="row">
+              {%for product in products%}
               <div class="col-md-3">
                 <div class="card" style="width: 18rem ;">
                   <div style="text-align: end; padding: 10px 10px 0 10px; margin-bottom: -29px;">
                     <img style="width: 35px !important; border:1px solid #F2F2F2; border-radius: 50%; padding: 5px;" src="https://muradaghazade.github.io/phones/img/heart2.svg" alt="">
                   </div>
-                  <img class="card-img-top" src="{% static '/img/iphone_15_pro_natural_titanium_pdp_image_position-1__wwen-removebg-preview_1.png' %}" alt="Card image cap">
+                  <img class="card-img-top" src="{{product.cover_image.url}}" alt="Card image cap">
                   <div class="card-body">
-                    <h5 class="card-title">Iphone 14, 256 GB, Titanyum</h5>
-                    <p class="card-price" style="height: 25px;"> <span style="color: gray; font-size: 14px; text-decoration: line-through; margin-right: 5px;">2400$</span> 2900$</p> 
+                    <h5 class="card-title">{{product.title}}, {{product.storage}}, {{product.color}}</h5>
+                    <p class="card-price" style="height: 25px;"> <span style="color: gray; font-size: 14px; text-decoration: line-through; margin-right: 5px;">{{product.price}}</span> {{product.discount_price}}</p> 
                     
                   </div>
                 </div>
               </div>
-              <div class="col-md-3">
-                <div class="card" style="width: 18rem ;">
-                  <div style="text-align: end; padding: 10px 10px 0 10px; margin-bottom: -29px;">
-                    <img style="width: 35px !important; border:1px solid #F2F2F2; border-radius: 50%; padding: 5px;" src="https://muradaghazade.github.io/phones/img/heart2.svg" alt="">
-                  </div>
-                  <img class="card-img-top" src="{% static '/img/iphone_15_pro_natural_titanium_pdp_image_position-1__wwen-removebg-preview_1.png' %}" alt="Card image cap">
-                  <div class="card-body">
-                    <h5 class="card-title">Iphone 14, 256 GB, Titanyum</h5>
-                    <p class="card-price" style="height: 25px;"> <span style="color: gray; font-size: 14px; text-decoration: line-through; margin-right: 5px;">2400$</span> 2900$</p> 
-                    
-                  </div>
-                </div>
-              </div>
-              <div class="col-md-3">
-                <div class="card" style="width: 18rem ;">
-                  <div style="text-align: end; padding: 10px 10px 0 10px; margin-bottom: -29px;">
-                    <img style="width: 35px !important; border:1px solid #F2F2F2; border-radius: 50%; padding: 5px;" src="https://muradaghazade.github.io/phones/img/heart2.svg" alt="">
-                  </div>
-                  <img class="card-img-top" src="{% static '/img/iphone_15_pro_natural_titanium_pdp_image_position-1__wwen-removebg-preview_1.png' %}" alt="Card image cap">
-                  <div class="card-body">
-                    <h5 class="card-title">Iphone 14, 256 GB, Titanyum</h5>
-                    <p class="card-price" style="height: 25px;"> <span style="color: gray; font-size: 14px; text-decoration: line-through; margin-right: 5px;">2400$</span> 2900$</p> 
-                    
-                  </div>
-                </div>
-              </div>
-              <div class="col-md-3">
-                <div class="card" style="width: 18rem ;">
-                  <div style="text-align: end; padding: 10px 10px 0 10px; margin-bottom: -29px;">
-                    <img style="width: 35px !important; border:1px solid #F2F2F2; border-radius: 50%; padding: 5px;" src="https://muradaghazade.github.io/phones/img/heart2.svg" alt="">
-                  </div>
-                  <img class="card-img-top" src="{% static '/img/iphone_15_pro_natural_titanium_pdp_image_position-1__wwen-removebg-preview_1.png' %}" alt="Card image cap">
-                  <div class="card-body">
-                    <h5 class="card-title">Iphone 14, 256 GB, Titanyum</h5>
-                    <p class="card-price" style="height: 25px;"> <span style="color: gray; font-size: 14px; text-decoration: line-through; margin-right: 5px;">2400$</span> 2900$</p> 
-                    
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
+           {%endfor%}
           <div class="container" style="margin-bottom: 100px;">
             <div class="mt-5 mb-5">
               <h4 style="font-size: 20px;">Yeni gelen mehsullar</h4>

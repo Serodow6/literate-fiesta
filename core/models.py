@@ -10,13 +10,13 @@ class Slider(models.Model):
 
 class Product(models.Model):
     title = models.CharField(max_length = 100)
-    price = models.DecimalField(decimal_places=2, max_digits = 2)
+    price = models.DecimalField(decimal_places=2, max_digits = 10)
     cover_image = models.ImageField()
     storage = models.CharField(max_length = 100)
     ram = models.CharField(max_length = 100)
     cpu = models.CharField(max_length = 100)
     camera = models.CharField(max_length = 100)
-    os = models.IntegerField()
+    os = models.CharField(max_length=100)
     color = models.CharField(max_length = 100)
     display_type = models.CharField(max_length = 100)
     battery = models.CharField(max_length = 100)
@@ -25,6 +25,7 @@ class Product(models.Model):
     network = models.CharField(max_length = 100)
     category = models.ForeignKey('Category', on_delete=models.CASCADE,related_name="products")
     brand = models.ForeignKey('Brand', on_delete=models.CASCADE,related_name="products")
+    discount_price = models.DecimalField(decimal_places=2 , max_digits=10,null=True,blank=True)
     
 
     def __str__(self):
@@ -98,7 +99,7 @@ class Promocode(models.Model):
 
 class Category(models.Model):
     title  = models.CharField(max_length=100)
-    logo = models.ImageField()
+
 
     def __str__(self):
         return self.title
